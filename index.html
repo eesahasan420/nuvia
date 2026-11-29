@@ -220,6 +220,28 @@ section{position:relative;padding:clamp(96px,13vw,210px) var(--pad)}
 .step h3{font-size:clamp(2rem,3.8vw,4rem);line-height:1;margin:.3em 0 .4em}
 .step p{color:var(--muted);max-width:30em;font-size:clamp(1rem,1.2vw,1.2rem)}
 
+/* ---------- Pricing: three fixed-price plans ---------- */
+.pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
+.pricing-head h2{margin-top:clamp(18px,2.4vw,36px)}
+.pricing-head .lede{max-width:26em}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);margin-top:clamp(40px,5vw,80px);align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:clamp(26px,2.6vw,40px);border:1px solid var(--line);border-radius:clamp(16px,1.6vw,24px);background:rgba(10,9,32,.35);transition:border-color .4s,transform .6s var(--ease)}
+.plan:hover{border-color:var(--ember);transform:translateY(-4px)}
+.plan.is-featured{border-color:var(--ember);background:linear-gradient(160deg,rgba(124,92,255,.18),rgba(255,120,73,.10) 60%,rgba(10,9,32,.35))}
+.plan-badge{position:absolute;top:-12px;left:clamp(26px,2.6vw,40px);background:var(--ember);color:var(--ink);font:600 .72rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;padding:.6em 1em;border-radius:999px}
+.plan h3{font-size:clamp(1.3rem,1.6vw,1.6rem);letter-spacing:-.02em}
+.plan-for{margin-top:.5em;color:var(--muted);font-size:.95rem;min-height:3em}
+.plan-price{margin:22px 0 4px;font:700 clamp(2.8rem,4.6vw,4.4rem)/1 var(--display);letter-spacing:-.05em}
+.plan-price small{font:500 .9rem/1 var(--display);letter-spacing:0;color:var(--muted);margin-left:.4em}
+.plan-time{font:500 .78rem/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
+.plan ul{margin:24px 0 30px;display:grid;gap:12px;flex:1}
+.plan li{position:relative;padding-left:1.6em;color:var(--fg)}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:.55em;height:.55em;border-radius:50%;background:var(--ember)}
+.plan .btn{align-self:flex-start}
+.plan:not(.is-featured) .btn{background:none;color:var(--fg);border:1px solid var(--line)}
+.plan:not(.is-featured) .btn:hover{border-color:var(--ember);box-shadow:none}
+.pricing-note{margin-top:clamp(24px,3vw,40px);color:var(--muted);max-width:44em}
+
 /* ---------- About: one large statement ---------- */
 .about{min-height:110vh}
 .statement{font:600 clamp(1.9rem,4.5vw,4.9rem)/1.06 var(--display);letter-spacing:-.04em;max-width:15.5em;margin-top:clamp(24px,3vw,48px)}
@@ -281,7 +303,9 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) 0;overflow:hidden}
   .world-web,.about{min-height:0}
   .demo-grid{grid-template-columns:minmax(0,1fr)}
   .demo-stage{order:-1}
-  .process-grid,.contact-grid,.about-grid{grid-template-columns:minmax(0,1fr)}
+  .process-grid,.contact-grid,.about-grid,.plans{grid-template-columns:minmax(0,1fr)}
+  .plans{gap:28px}
+  .plan-for{min-height:0}
   .about-grid{max-width:none}
   .process-side{position:static}
   .gl-slot{height:200px;margin-top:28px;max-width:none}
@@ -326,6 +350,7 @@ html.reduced .loader{display:none}
     <a href="#services">Services</a>
     <a href="#demo">Demo</a>
     <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
     <a href="#about">About</a>
   </nav>
   <div class="nav-right">
@@ -338,6 +363,7 @@ html.reduced .loader{display:none}
   <a class="m-link" href="#services">Services</a>
   <a class="m-link" href="#demo">Demo</a>
   <a class="m-link" href="#process">Process</a>
+  <a class="m-link" href="#pricing">Pricing</a>
   <a class="m-link" href="#about">About</a>
   <a class="m-link" href="#contact">Contact</a>
   <a class="btn" href="#contact" data-book>Book a call</a>
@@ -454,7 +480,64 @@ html.reduced .loader{display:none}
     </div>
   </section>
 
-  <!-- 5. ABOUT -->
+  <!-- 5. PRICING -->
+  <section class="pricing" id="pricing" data-theme="night" data-kf="pricing">
+    <div class="pricing-head">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 class="split">
+          <span class="line"><span class="line-in">Clear prices.</span></span>
+          <span class="line"><span class="line-in grad">No surprises.</span></span>
+        </h2>
+      </div>
+      <p class="lede" data-reveal>One fixed price, agreed before we start. AI handles the repetitive build work, so you pay for a great website, not for hours.</p>
+    </div>
+    <div class="plans">
+      <article class="plan" data-reveal>
+        <h3>Starter</h3>
+        <p class="plan-for">A clean one-page site to get your business online.</p>
+        <p class="plan-price">$300<small>one-off</small></p>
+        <p class="plan-time">Live in about 1 week</p>
+        <ul>
+          <li>One-page website</li>
+          <li>Works great on phones</li>
+          <li>WhatsApp and contact form</li>
+          <li>Google Maps and basic SEO</li>
+        </ul>
+        <a class="btn btn-sm" href="#contact">Start with Starter</a>
+      </article>
+      <article class="plan is-featured" data-reveal>
+        <span class="plan-badge">Most popular</span>
+        <h3>Business</h3>
+        <p class="plan-for">A full website that brings in enquiries and bookings.</p>
+        <p class="plan-price">$750<small>one-off</small></p>
+        <p class="plan-time">Live in about 2 weeks</p>
+        <ul>
+          <li>Up to 5 pages</li>
+          <li>Custom design for your brand</li>
+          <li>Booking or enquiry forms</li>
+          <li>Speed and SEO setup</li>
+        </ul>
+        <a class="btn btn-sm" href="#contact">Choose Business</a>
+      </article>
+      <article class="plan" data-reveal>
+        <h3>Premium 3D</h3>
+        <p class="plan-for">A standout site with 3D and motion, like this one.</p>
+        <p class="plan-price">$1,500<small>one-off</small></p>
+        <p class="plan-time">Live in about 3&ndash;4 weeks</p>
+        <ul>
+          <li>Up to 10 pages</li>
+          <li>3D and scroll animations</li>
+          <li>Product or service showcase</li>
+          <li>Help writing your content</li>
+        </ul>
+        <a class="btn btn-sm" href="#contact">Go Premium</a>
+      </article>
+    </div>
+    <p class="pricing-note" data-reveal>Prices are in US dollars. Need something different? Tell us about your project and we'll send you a fixed quote.</p>
+  </section>
+
+  <!-- 6. ABOUT -->
   <section class="about" id="about" data-theme="cream" data-kf="about">
     <p class="eyebrow">About</p>
     <p class="statement" id="statement">Rahnova is an AI agency. We design and build websites with AI doing the repetitive work and people making the decisions.</p>
@@ -524,6 +607,7 @@ html.reduced .loader{display:none}
         <li><a href="#services">Services</a></li>
         <li><a href="#demo">Demo</a></li>
         <li><a href="#process">Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
       </ul>
       <ul>
         <li><a href="#about">About</a></li>
@@ -954,6 +1038,7 @@ html.reduced .loader{display:none}
       { sel: '[data-kf="web"]',     shape: 2, d: [-0.52,  0.00, 0.44, 1], m: [ 0.80, -0.10, 0.34, 0.32], rx: 0.48, ry: 0.62, sway: 0.5 },
       { sel: '[data-kf="work"]',    shape: 3, d: [ 0.86, -0.76, 0.085, 1], m: [ 0.66,  0.66, 0.07, 0.9], rx: 0.90, ry: 0.30, spin: 0.5 },
       { sel: '[data-kf="process"]', shape: 4, d: [-0.50, -0.42, 0.28, 1], m: [ 0.80, -0.10, 0.30, 0.32], rx: 0.28, ry: -0.5, sway: 0.4 },
+      { sel: '[data-kf="pricing"]', shape: 4, d: [-0.50, -0.42, 0.28, 0], m: [ 0.80, -0.10, 0.30, 0],    rx: 0.28, ry: -0.5, sway: 0.4 },   // hidden so it never covers the price cards
       { sel: '[data-kf="about"]',   shape: 5, d: [ 0.98, -0.05, 0.62, 1], m: [ 1.00, -0.55, 0.42, 0.5],  rx: 0.10, ry: 0.00, spin: 0.1 },
       /* In the contact section the mark sits in its own empty slot in the layout and scrolls with the page */
       { sel: '[data-kf="contact"]', shape: 0, d: [-0.56, -0.46, 0.33, 1], m: [ 0.00, -0.40, 0.20, 1],    rx: 0.00, ry: 0.30, sway: 1, anchor: '#glSlot' },
